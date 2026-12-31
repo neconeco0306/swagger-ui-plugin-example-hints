@@ -1,0 +1,26 @@
+{
+  "name": "swagger-ui-plugin-example-hints",
+  "version": "1.0.0",
+  "description": "Swagger UI plugin that shows parameter examples as placeholders instead of filling them in",
+  "main": "index.js",
+  "types": "index.d.ts",
+  "files": ["index.js", "index.d.ts"],
+  "scripts": { "test": "playwright test" },
+  "keywords": ["swagger-ui", "swagger-ui-plugin", "swagger", "openapi", "example", "placeholder", "try-it-out"],
+  "author": "neconeco0306",
+  "repository": { "type": "git", "url": "git+https://github.com/neconeco0306/swagger-ui-plugin-example-hints.git" },
+  "license": "MIT",
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.66.1",
+    "esbuild": "^0.25.0",
+    "express": "^5.0.0",
+    "react": "^18.0.0",
+    "react-dom": "^18.0.0",
+    "swagger-ui-dist4": "npm:swagger-ui-dist@4.19.1",
+    "swagger-ui-dist5": "npm:swagger-ui-dist@5.36.0",
+    "swagger-ui-dist50": "npm:swagger-ui-dist@5.0.0",
+    "swagger-ui-express": "5.0.1",
+    "swagger-ui-react": "5.36.0"
+  }
+}
