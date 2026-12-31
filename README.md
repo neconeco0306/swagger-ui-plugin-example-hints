@@ -33,7 +33,7 @@ This is the behavior asked for in [swagger-ui#5776](https://github.com/swagger-a
 ### npm
 
 ```sh
-npm install github:neconeco0306/swagger-ui-plugin-example-hints
+npm install swagger-ui-plugin-example-hints
 ```
 
 ```js
