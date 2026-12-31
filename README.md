@@ -2,6 +2,8 @@
 
 A [Swagger UI](https://github.com/swagger-api/swagger-ui) plugin that treats an `example` as an example. In "Try it out", Swagger UI fills every field with its example and sends it. With this plugin the field stays empty, shows the example as a placeholder, and sends nothing until you type.
 
+**[Try the demo](https://neconeco0306.github.io/swagger-ui-plugin-example-hints/demo/)**
+
 ![The same operation without and with the plugin](https://raw.githubusercontent.com/neconeco0306/swagger-ui-plugin-example-hints/main/screenshot.png)
 
 - `default` values are still filled in, and win over an example.

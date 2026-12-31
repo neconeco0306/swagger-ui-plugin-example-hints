@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>swagger-ui-plugin-example-hints demo</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swagger-ui-dist@5.36.0/swagger-ui.css">
+  <style>
+    body { margin: 0; }
+    nav { font: 16px/1.5 sans-serif; padding: 16px 20px; max-width: 1420px; margin: auto; }
+  </style>
+</head>
+<body>
+  <nav>
+    <strong id="now"></strong> <a id="other"></a>
+  </nav>
+  <div id="ui"></div>
+  <script src="https://cdn.jsdelivr.net/npm/swagger-ui-dist@5.36.0/swagger-ui-bundle.js"></script>
+  <script src="../index.js"></script>
+  <script>
+    var off = location.search === '?off';
+    document.getElementById('now').textContent = off ? 'Without the plugin.' : 'With the plugin.';
+    document.getElementById('other').textContent = off ? 'Turn it on' : 'Turn it off';
+    document.getElementById('other').href = off ? './' : '?off';
+
+    function query(name, schema, more) {
+      return Object.assign({ name: name, in: 'query', schema: schema }, more);
+    }
+    SwaggerUIBundle({
+      dom_id: '#ui',
+      plugins: off ? [] : [SwaggerUIExampleHints],
+      tryItOutEnabled: true,
+      docExpansion: 'full',
+      spec: {
+        openapi: '3.0.3',
+        info: { title: 'Books', version: '1.0.0', description: 'Press "Execute" and look at the request URL.' },
+        servers: [{ url: new URL('.', location.href).pathname.replace(/\/$/, '') }],
+        paths: {
+          '/books.json': {
+            get: {
+              summary: 'Find books',
+              parameters: [
+                query('author', { type: 'string' }, { example: 'Natsume Soseki' }),
+                query('published_after', { type: 'string', format: 'date' }, { example: '1905-01-01' }),
+                query('genre', { type: 'string', enum: ['novel', 'poetry', 'essay'] }, { example: 'poetry' }),
+                query('tags', { type: 'array', items: { type: 'string' } }, { example: ['cats', 'classic'] }),
+                query('limit', { type: 'integer', default: 10 }, { example: 50 }),
+              ],
+              responses: { 200: { description: 'A list of books' } },
+            },
+          },
+        },
+      },
+    });
+  </script>
+</body>
+</html>
